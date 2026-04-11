@@ -1,0 +1,19 @@
+{
+  "name": "ScanHub",
+  "short_name": "ScanHub",
+  "description": "Scanner für CNC-Aufträge und Werkstücke",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060709",
+  "theme_color": "#060709",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities"]
+}
