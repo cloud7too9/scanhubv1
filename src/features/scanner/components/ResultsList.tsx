@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ClipboardList } from 'lucide-react';
 import { Card, Badge, EmptyState } from '@/ui';
 import { getAllResults } from '../db/scanDB';
-import { SCAN_MODELS } from '../models/scanModels';
+import { SCAN_MODELS, AUFTRAG_MODEL } from '../models/scanModels';
 import type { ScanResult } from '../models/scanModels';
 
 interface ResultsListProps {
@@ -43,7 +43,7 @@ export function ResultsList({ refreshKey }: ResultsListProps) {
       <EmptyState
         icon={<ClipboardList size={40} />}
         title="Keine Ergebnisse"
-        description="Erfasse Daten im Datenerfassung-Tab"
+        description="Erfasse Daten im Bereich oben"
       />
     );
   }
@@ -51,8 +51,7 @@ export function ResultsList({ refreshKey }: ResultsListProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-sm)' }}>
       {results.map(result => {
-        const model = SCAN_MODELS[result.modelKey];
-        if (!model) return null;
+        const model = SCAN_MODELS[result.modelKey] ?? AUFTRAG_MODEL;
         const filledCount = Object.values(result.assignments).filter(Boolean).length;
         const isExpanded = expanded === result.id;
 

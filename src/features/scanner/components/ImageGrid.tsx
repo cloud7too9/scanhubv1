@@ -75,7 +75,7 @@ export function ImageGrid({ refreshKey, onSelect }: ImageGridProps) {
       <EmptyState
         icon={<ImageOff size={40} />}
         title="Keine Bilder"
-        description="Importiere Bilder im Import-Tab"
+        description="Importiere Bilder oben"
       />
     );
   }

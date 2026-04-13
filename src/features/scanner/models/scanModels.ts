@@ -10,19 +10,22 @@ export interface ScanModel {
   fields: ScanField[];
 }
 
+export const AUFTRAG_MODEL: ScanModel = {
+  key: 'auftrag',
+  label: 'Auftrag',
+  icon: '📋',
+  fields: [
+    { key: 'auftragsnummer', label: 'Auftragsnummer' },
+    { key: 'kunde', label: 'Kunde' },
+    { key: 'liefertermin', label: 'Liefertermin' },
+    { key: 'material', label: 'Material' },
+    { key: 'stueckzahl', label: 'Stückzahl' },
+  ],
+};
+
+// Lookup-Map für Rückwärtskompatibilität mit bestehenden IndexedDB-Ergebnissen
 export const SCAN_MODELS: Record<string, ScanModel> = {
-  auftrag: {
-    key: 'auftrag',
-    label: 'Auftrag',
-    icon: '📋',
-    fields: [
-      { key: 'auftragsnummer', label: 'Auftragsnummer' },
-      { key: 'kunde', label: 'Kunde' },
-      { key: 'liefertermin', label: 'Liefertermin' },
-      { key: 'material', label: 'Material' },
-      { key: 'stueckzahl', label: 'Stückzahl' },
-    ],
-  },
+  auftrag: AUFTRAG_MODEL,
   werkstueck: {
     key: 'werkstueck',
     label: 'Werkstück',

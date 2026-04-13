@@ -1,28 +1,27 @@
 import { ThemeProvider } from './providers/ThemeProvider';
-import { NavigationProvider, useNav } from './providers/NavigationProvider';
 import { ErrorBoundary } from './providers/ErrorBoundary';
 import { ToastProvider } from '@/ui/feedback/Toast';
-import { AppLayout } from './layout/AppLayout';
-import { AppRouter } from './routes/AppRouter';
-
-function AppInner() {
-  const { state, navigate } = useNav();
-  return (
-    <AppLayout activeRoute={state.screen} onNavigate={navigate}>
-      <AppRouter />
-    </AppLayout>
-  );
-}
+import { SimpleTopbar } from './layout/SimpleTopbar';
+import { ScanHubPage } from '@/features/scanner/components/ScanHubPage';
 
 export function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <NavigationProvider>
-          <ToastProvider>
-            <AppInner />
-          </ToastProvider>
-        </NavigationProvider>
+        <ToastProvider>
+          <div style={{ minHeight: '100dvh', background: 'var(--bg)' }}>
+            <SimpleTopbar />
+            <main id="main-content" style={{
+              padding: 'var(--pad)',
+              paddingBottom: 'calc(var(--pad) + env(safe-area-inset-bottom))',
+              maxWidth: '640px',
+              width: '100%',
+              margin: '0 auto',
+            }}>
+              <ScanHubPage />
+            </main>
+          </div>
+        </ToastProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
